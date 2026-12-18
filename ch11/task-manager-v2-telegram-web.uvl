@@ -1,0 +1,37 @@
+namespace TaskManager
+
+features
+    Manager
+        mandatory
+            Interface {abstract}
+                alternative
+                    CLI
+                    Web
+            Persistence {abstract}
+                alternative
+                    Memory
+                    JSON
+                    SQLite
+            Language {abstract}
+                alternative
+                    ES
+                    EN
+        optional
+            Authentication {abstract}
+                alternative
+                    UserPassword
+                    OAuth
+            Notifications {abstract}
+                or
+                    Email
+                    Telegram
+            Export {abstract}
+                or
+                    CSV
+                    PDF
+
+constraints
+    Web => Authentication
+    Notifications => !Memory
+    OAuth => Web
+    Telegram => Web

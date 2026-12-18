@@ -1,0 +1,26 @@
+features
+    Burger
+        mandatory
+            Bun
+                alternative
+                    Brioche
+                    WholeWheat
+            Patty
+                alternative
+                    Beef
+                    Chicken
+                    Vegan
+        optional
+            Extras
+                or
+                    Avocado
+                    Onion
+                    Bacon
+            Sauce
+                alternative
+                    Barbecue
+                    Mustard
+
+constraints
+    Vegan => !Bacon
+    Chicken => Mustard

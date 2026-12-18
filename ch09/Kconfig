@@ -1,0 +1,89 @@
+mainmenu "Task manager"
+
+choice
+	prompt "Interface"
+	default INTERFACE_CLI
+
+config INTERFACE_CLI
+	bool "Command line"
+
+config INTERFACE_WEB
+	bool "Web"
+	select AUTHENTICATION
+
+endchoice
+
+choice
+	prompt "Persistence"
+	default PERSISTENCE_JSON
+
+config PERSISTENCE_MEMORY
+	bool "Memory"
+
+config PERSISTENCE_JSON
+	bool "JSON file"
+
+config PERSISTENCE_SQLITE
+	bool "SQLite"
+
+endchoice
+
+choice
+	prompt "Language"
+	default LANGUAGE_EN
+
+config LANGUAGE_ES
+	bool "Spanish"
+
+config LANGUAGE_EN
+	bool "English"
+
+endchoice
+
+config AUTHENTICATION
+	bool "Authentication"
+	help
+	  Requires users to log in. The web interface always enables it.
+
+choice
+	prompt "Authentication method"
+	depends on AUTHENTICATION
+	default AUTH_USER_PASSWORD
+
+config AUTH_USER_PASSWORD
+	bool "Username and password"
+
+config AUTH_OAUTH
+	bool "OAuth"
+	depends on INTERFACE_WEB
+
+endchoice
+
+config NOTIFICATIONS
+	bool "Notifications"
+	depends on !PERSISTENCE_MEMORY
+
+config EMAIL
+	bool "Email"
+	depends on NOTIFICATIONS
+
+config TELEGRAM
+	bool "Telegram"
+	depends on NOTIFICATIONS
+
+config EXPORT
+	bool "Export"
+
+config CSV
+	bool "CSV"
+	depends on EXPORT
+	default y
+
+config PDF
+	bool "PDF"
+	depends on EXPORT
+
+config MAX_TASKS
+	int "Maximum number of tasks per user"
+	range 10 10000
+	default 500

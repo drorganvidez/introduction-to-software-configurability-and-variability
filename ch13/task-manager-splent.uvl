@@ -1,0 +1,19 @@
+features
+    taskman_spl
+        mandatory
+            auth {org 'splent-io', package 'splent_feature_auth'}
+            session_filesystem {org 'splent-io',
+                package 'splent_feature_session_filesystem'}
+            tasks {org 'your-org', package 'splent_feature_tasks'}
+        optional
+            tasks_priority {org 'your-org',
+                            package 'splent_feature_tasks_priority'}
+            export_csv {org 'your-org',
+                        package 'splent_feature_export_csv'}
+            notify_mail {org 'your-org',
+                         package 'splent_feature_notify_mail'}
+
+constraints
+    tasks => auth
+    tasks_priority => tasks
+    export_csv => tasks

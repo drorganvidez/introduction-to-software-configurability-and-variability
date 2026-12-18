@@ -1,0 +1,18 @@
+features
+    Watch
+        mandatory
+            Screen {abstract}
+                alternative
+                    Touch
+                    Standard
+        optional
+            Payment
+            GPS
+            Sensors {abstract}
+                or
+                    HeartRate
+                    Sleep
+                    Oxygen
+
+constraints
+    Payment => Touch

@@ -1,0 +1,6 @@
+{% extends shell('app') %}
+{% block content %}
+<h1>Notes</h1>
+<a href="{{ url_for('notes.create') }}">New note</a>
+<ul>{% for n in notes %}<li>{{ n.title }}</li>{% endfor %}</ul>
+{% endblock %}

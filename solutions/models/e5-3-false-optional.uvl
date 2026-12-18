@@ -1,0 +1,9 @@
+features
+    System
+        mandatory
+            Core
+        optional
+            Logging
+
+constraints
+    Core => Logging

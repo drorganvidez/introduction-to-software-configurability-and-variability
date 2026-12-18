@@ -1,0 +1,11 @@
+{
+  "export_pdf": {"type": "release", "enabled": true,
+                 "percentage": 20,
+                 "expires": "2027-03-01"},
+  "read_only": {"type": "ops", "enabled": false},
+  "export_md": {"type": "permission", "enabled": true,
+                "users": ["nora"]},
+  "sort_by_title": {"type": "experiment", "enabled": true,
+                    "percentage": 50,
+                    "expires": "2026-11-30"}
+}

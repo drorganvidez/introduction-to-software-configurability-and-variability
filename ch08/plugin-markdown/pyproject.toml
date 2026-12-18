@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskman-md"
+version = "0.1.0"
+description = "Markdown exporter for the task manager"
+
+[tool.setuptools]
+py-modules = ["taskman_md"]
+
+[project.entry-points."taskman.exporters"]
+md = "taskman_md"

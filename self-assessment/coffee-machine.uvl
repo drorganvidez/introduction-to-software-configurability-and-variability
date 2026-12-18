@@ -1,0 +1,17 @@
+features
+    CoffeeMachine
+        mandatory
+            Tank {abstract}
+                alternative
+                    Small
+                    Large
+        optional
+            Grinder
+            Milk {abstract}
+                or
+                    Frother
+                    Heater
+
+constraints
+    Grinder => Large
+    Heater => Grinder & Small

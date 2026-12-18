@@ -1,0 +1,10 @@
+{% extends shell('app') %}
+{% block content %}
+<h1>New note</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="title"><textarea name="body"></textarea>
+  {% for hook in get_template_hooks("notes.create.form_extra") %}{{ hook() | safe }}{% endfor %}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

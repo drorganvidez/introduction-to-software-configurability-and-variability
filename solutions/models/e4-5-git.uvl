@@ -1,0 +1,18 @@
+features
+    Git
+        optional
+            Signing
+                mandatory
+                    Format
+                        alternative
+                            OpenPGP
+                            X509
+                            SSH
+                optional
+                    SignCommits
+                    SignTags
+            SigningKey
+            PullWithRebase
+
+constraints
+    SSH => SigningKey

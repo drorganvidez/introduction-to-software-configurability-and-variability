@@ -1,0 +1,16 @@
+features
+    Paella
+        mandatory
+            Rice
+            Broth
+            Protein
+                alternative
+                    Chicken
+                    Seafood
+                    Vegetables
+        optional
+            Artichoke
+            LimaBeans
+
+constraints
+    LimaBeans => Chicken

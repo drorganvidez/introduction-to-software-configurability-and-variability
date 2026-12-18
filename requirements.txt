@@ -1,0 +1,4 @@
+flamapy==2.9.0
+kconfiglib==14.1.0
+numpy==2.5.5
+pytest==9.2.0

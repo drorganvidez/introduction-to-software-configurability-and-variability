@@ -1,0 +1,20 @@
+include
+    Arithmetic.aggregate-function
+    Type
+
+features
+    Smartwatch
+        mandatory
+            Screen
+                alternative
+                    Touch {Power 3}
+                    Standard {Power 2}
+            "Energy management" {Power 5}
+        optional
+            Payment {Power 4}
+            GPS {Power 2}
+            Integer Watt
+            "Sleep tracking" {Power 2}
+
+constraints
+    sum(Power) <= Watt

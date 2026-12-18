@@ -1,0 +1,23 @@
+include
+    Arithmetic.aggregate-function
+    Type
+
+features
+    Laptop
+        mandatory
+            Processor
+                alternative
+                    Basic {Price 300}
+                    Powerful {Price 550}
+            Memory
+                alternative
+                    GB16 {Price 80}
+                    GB32 {Price 160}
+            Integer Budget
+        optional
+            DedicatedGraphics {Price 400}
+            OLEDScreen {Price 200}
+
+constraints
+    sum(Price) <= Budget
+    DedicatedGraphics => Powerful

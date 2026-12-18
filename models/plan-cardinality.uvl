@@ -1,0 +1,9 @@
+include
+    Boolean.group-cardinality
+
+features
+    Plan
+        [1..2]
+            Basic
+            Team
+            Enterprise

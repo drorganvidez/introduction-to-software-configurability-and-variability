@@ -1,0 +1,13 @@
+features
+    System
+        mandatory
+            Interface
+                alternative
+                    Terminal
+                    Graphical
+        optional
+            Themes
+
+constraints
+    Themes => Graphical
+    Themes => Terminal

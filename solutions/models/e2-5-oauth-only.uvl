@@ -1,0 +1,32 @@
+features
+    Manager
+        mandatory
+            Interface
+                alternative
+                    CLI
+                    Web
+            Persistence
+                alternative
+                    Memory
+                    JSON
+                    SQLite
+            Language
+                alternative
+                    ES
+                    EN
+        optional
+            Authentication
+                alternative
+                    UserPassword
+                    OAuth
+            Notifications
+                or
+                    Email
+                    Telegram
+            Export
+                or
+                    CSV
+                    PDF
+
+constraints
+    OAuth => Web

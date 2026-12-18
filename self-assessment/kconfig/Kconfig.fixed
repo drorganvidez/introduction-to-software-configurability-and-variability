@@ -1,0 +1,26 @@
+choice
+    prompt "Persistence"
+    default PERSISTENCE_JSON
+
+config PERSISTENCE_MEMORY
+    bool "Memory"
+
+config PERSISTENCE_JSON
+    bool "JSON file"
+
+config PERSISTENCE_SQLITE
+    bool "SQLite"
+
+endchoice
+
+config NOTIFICATIONS
+    bool "Notifications"
+    depends on !PERSISTENCE_MEMORY
+
+config EMAIL
+    bool "Email"
+    depends on NOTIFICATIONS
+
+config TELEGRAM
+    bool "Telegram"
+    depends on NOTIFICATIONS

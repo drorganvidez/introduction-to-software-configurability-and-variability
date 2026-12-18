@@ -1,0 +1,36 @@
+features
+    Manager
+        mandatory
+            Interface
+                alternative
+                    INTERFACE_CLI
+                    INTERFACE_WEB
+            Persistence
+                alternative
+                    PERSISTENCE_MEMORY
+                    PERSISTENCE_JSON
+                    PERSISTENCE_SQLITE
+            Language
+                alternative
+                    LANGUAGE_ES
+                    LANGUAGE_EN
+        optional
+            AUTHENTICATION
+                mandatory
+                    Authentication_method
+                        alternative
+                            AUTH_USER_PASSWORD
+                            AUTH_OAUTH
+            NOTIFICATIONS
+                optional
+                    EMAIL
+                    TELEGRAM
+            EXPORT
+                optional
+                    CSV
+                    PDF
+
+constraints
+    INTERFACE_WEB => AUTHENTICATION
+    AUTH_OAUTH => INTERFACE_WEB
+    NOTIFICATIONS => !PERSISTENCE_MEMORY
